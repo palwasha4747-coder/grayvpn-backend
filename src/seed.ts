@@ -2,7 +2,6 @@ import "dotenv/config";
 import { DataSource } from "typeorm";
 import { Server } from "./servers/entities/server/server";
 import { ServersSeed } from "./servers/seed/servers.seed/servers.seed";
-
 const dataSource = new DataSource({
   type: "postgres",
   host: process.env.DB_HOST,
