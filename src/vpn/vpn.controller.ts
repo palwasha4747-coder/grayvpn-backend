@@ -3,9 +3,8 @@ import { VpnService } from './vpn.service';
 
 @Controller('vpn')
 export class VpnController {
-
   constructor(
-    private readonly vpnService: VpnService
+    private readonly vpnService: VpnService,
   ) {}
 
   @Post('connect')
@@ -23,13 +22,15 @@ export class VpnController {
     return this.vpnService.status();
   }
 
-  @Post('server')
-  setServer(@Body() server: any) {
-
-    console.log("SERVER RECEIVED:", server);
-
-    return this.vpnService.setServer(server);
-
+  @Get('statistics')
+  getStatistics() {
+    return this.vpnService.statistics();
   }
 
+  @Post('server')
+  setServer(@Body() server: any) {
+    console.log('SERVER RECEIVED:', server);
+
+    return this.vpnService.setServer(server);
+  }
 }
