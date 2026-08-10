@@ -10,17 +10,13 @@ import { ServersModule } from './servers/servers.module';
 import { HomeModule } from './home/home.module';
 import { VpnModule } from './vpn/vpn.module';
 
-
 @Module({
   imports: [
-
     ConfigModule.forRoot({
       isGlobal: true,
     }),
 
-
     TypeOrmModule.forRoot({
-
       type: 'postgres',
 
       host: process.env.DB_HOST,
@@ -37,8 +33,10 @@ import { VpnModule } from './vpn/vpn.module';
 
       synchronize: true,
 
+      ssl: {
+        rejectUnauthorized: false,
+      },
     }),
-
 
     UsersModule,
 
@@ -47,18 +45,10 @@ import { VpnModule } from './vpn/vpn.module';
     HomeModule,
 
     VpnModule,
-
   ],
 
+  controllers: [AppController],
 
-  controllers: [
-    AppController,
-  ],
-
-
-  providers: [
-    AppService,
-  ],
-
+  providers: [AppService],
 })
 export class AppModule {}
